@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Sheet — Championship Curling</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>Aurora Sheet</h1>
+        <p>Championship curling · you skip the teal stones</p>
+      </div>
+    </div>
+    <section id="scoreboard" aria-label="Scoreboard">
+      <table>
+        <thead><tr id="score-head"></tr></thead>
+        <tbody id="score-body"></tbody>
+      </table>
+    </section>
+    <div id="match-meta">
+      <div id="end-label">End 1 of 6</div>
+      <div id="hammer-label">Hammer: Ember</div>
+    </div>
+  </header>
+
+  <section id="stage">
+    <canvas id="game" width="1280" height="640" aria-label="Curling sheet"></canvas>
+
+    <div id="menu" class="overlay">
+      <div class="panel">
+        <p class="kicker">Aurora Sheet Curling Club</p>
+        <h2>Championship Curling</h2>
+        <p class="lede">
+          Eight stones a side, real curl, sweeping that actually bends the
+          line, guards, takeouts, freezes and the hammer. Out-skip the
+          Ember club over a full match.
+        </p>
+        <div class="options">
+          <label>Ends
+            <select id="opt-ends">
+              <option value="4">4 ends</option>
+              <option value="6" selected>6 ends</option>
+              <option value="8">8 ends</option>
+              <option value="10">10 ends</option>
+            </select>
+          </label>
+          <label>Opponent
+            <select id="opt-difficulty">
+              <option value="rookie">Rookie skip</option>
+              <option value="club" selected>Club skip</option>
+              <option value="pro">Pro skip</option>
+            </select>
+          </label>
+        </div>
+        <button id="btn-start" class="primary">Step onto the ice</button>
+        <ul class="how">
+          <li><strong>Aim</strong> with the mouse — the dotted line is the true curling path.</li>
+          <li><strong>Handle</strong> with Q / E or the buttons; it bends the stone late.</li>
+          <li><strong>Hold Space or mouse</strong> to charge weight, release to deliver.</li>
+          <li><strong>Hold S or mouse</strong> while it slides to sweep: farther and straighter.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="banner" class="hidden" role="status"></div>
+  </section>
+
+  <footer id="controls">
+    <div id="turn-box">
+      <div id="turn-label">Your stone</div>
+      <div id="stones-left" aria-label="Stones remaining"></div>
+    </div>
+    <div id="message" role="status">Aim with the mouse, then hold Space to charge.</div>
+    <div id="shot-tools">
+      <div class="tool-group" aria-label="Shot presets">
+        <button data-shot="guard">Guard</button>
+        <button data-shot="draw">Draw</button>
+        <button data-shot="takeout">Takeout</button>
+        <button data-shot="freeze">Freeze</button>
+      </div>
+      <div class="tool-group" aria-label="Handle">
+        <button id="btn-spin-left" title="Counter-clockwise handle (Q)">&#8634; handle</button>
+        <div id="spin-readout">handle 0.00</div>
+        <button id="btn-spin-right" title="Clockwise handle (E)">handle &#8635;</button>
+      </div>
+      <div id="power-wrap" aria-label="Delivery weight">
+        <div id="power-label">weight</div>
+        <div id="power-track"><div id="power-fill"></div><div id="power-mark"></div></div>
+      </div>
+      <div class="tool-group">
+        <button id="btn-sweep" title="Hold to sweep (S)">Hold to sweep</button>
+        <button id="btn-sound" title="Toggle sound (M)">Sound on</button>
+        <button id="btn-restart" title="Restart match (R)">Restart</button>
+      </div>
+    </div>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
